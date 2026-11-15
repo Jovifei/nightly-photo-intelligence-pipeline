@@ -5,8 +5,11 @@
 > 证据形式说明：`模型卡原文` = 模型托管页/模型卡页面原文；`仓库 LICENSE` = 代码仓库 LICENSE 文件；`条款原文` = 许可条款页面原文；`维护者答复` = 维护者在 issue 中的答复（适用范围以答复原文为准）；`未找到` = 检索后未找到明确证据，标注未核实。
 > 适用前提：业主绝对个人自用，不商用（2026-11-14 01:22 拍板）。核心栈仍保持许可证干净（零成本留后路）；3D 模块为 experiment-only 实验隔离。
 > 2026-11-15 更新：AI 相机拍照姿势 v2.1 双边共识定稿已获业主终审通过（2026-11-15 20:16），见 `07-camera-v2.1-bilateral-consensus-final.md`；本文档中与定稿冲突的表述以定稿为准。执行仍 HOLD，N2B1P 门禁保持硬停；本更新不构成执行授权。
+> 2026-11-16 更新：业主 2026-11-16 00:04 定默认栈为 RTMW-l GPU 主后端 + MediaPipe CPU 显式降级（07 定稿为准）。RTMW 权重许可仍未闭合（§3），默认栈执行被门控；§1 表格所列为降级路径与语义层等许可已通过资产。执行仍 HOLD。
 
 ## 1. v1 默认栈（许可已核实通过）
+
+> 默认栈构成（2026-11-16 业主定）：RTMW-l GPU 主后端（权重许可未闭合，见 §3，执行被门控）+ MediaPipe CPU 显式降级（本表前四行）+ Qwen3-VL-2B 语义层（本表）。本表只列许可已核实通过的资产；RTMW 权重不在本表。
 
 | 资产 | 层 | 许可 | 证据形式 | 状态 | 备注 |
 |---|---|---|---|---|---|
@@ -33,11 +36,11 @@
 | HaMeR 代码 | 代码 | MIT | 仓库 LICENSE | ✅ 通过（代码层） | 代码层通过不代表 checkpoint 层通过 |
 | Qwen3-VL-8B-Instruct-GGUF（官方量化） | 权重 | 待逐项核对 | 官方 GGUF 仓库 | ⚠️ 待核对 | 不假称量化权重与原版同许可；须核对官方 GGUF 仓库许可声明后登记 |
 
-## 3. 未闭合缺口（升级被门控）
+## 3. 未闭合缺口（执行被门控）
 
 | 资产 | 层 | 证据形式 | 状态 | 影响 |
 |---|---|---|---|---|
-| RTMW 权重（rtmlib / RTMPose 133 点 checkpoint） | 权重 | rtmlib README 文末 Commercial Use Statement（**维护者使用提醒，不是许可证**）：“For model weights trained on non-commercial datasets (e.g. COCO-WholeBody), please refer to this.”（this 指向 issue #65）；MMPose issue #3062 维护者答复（只针对特定使用） | ❌ **未闭合** | RTMW 133 点升级被门控；须权重许可闭合 + A/B 增益确认 |
+| RTMW 权重（rtmlib / RTMPose 133 点 checkpoint） | 权重 | rtmlib README 文末 Commercial Use Statement（**维护者使用提醒，不是许可证**）：“For model weights trained on non-commercial datasets (e.g. COCO-WholeBody), please refer to this.”（this 指向 issue #65）；MMPose issue #3062 维护者答复（只针对特定使用） | ❌ **未闭合** | 默认栈执行被门控；须权重许可闭合 + A/B 增益确认（相对 MediaPipe 降级路径） |
 | HaMeR 官方 checkpoint | 权重 | 未找到点名官方训练 checkpoint 的作者原文 | ❌ **未核实** | 3D 实验模块 HaMeR 层被门控；代码 MIT 不替代 checkpoint 许可 |
 | Gaze-LLE decoder checkpoint | 权重 | 官方 README 与 v1.0.0 release 提供 checkpoint，但无明确权重许可句 | ❌ **未核实** | 视线增强候选被门控；代码 MIT 与标准 DINOv2 骨干 Apache-2.0 已核实，均不覆盖 decoder |
 | SMPLer-X checkpoint | 权重 | 作者权重页未找到清晰独立权重许可 | ❌ **未核实** | 3D 实验模块 SMPLer-X 层被门控；SMPL-X 条款不推导整个 checkpoint 链 |
@@ -58,7 +61,7 @@
 
 1. **分层登记**：代码、权重、人体参数模型、数据集四层分别登记，任何一层未闭合即该资产未闭合。
 2. **逐资产登记**：每个部署资产记录下载 URL、版本/revision、SHA-256、对应模型卡与许可快照；不写成“同类模型天然都一样”。
-3. **许可通过≠进入默认栈**：升级项须再凭实测 + 增益确认 + 业主批准方可接入（见 `03-execution-plan.md` §3）。
+3. **许可通过≠进入默认栈**：升级项须再凭实测 + 增益确认 + 业主批准方可接入（见 `03-execution-plan.md` §3）。RTMW 已定为默认主后端，但权重许可未闭合前不执行（见 §3 与 `08-pre-execution-checklist.md`）。
 4. **下载逐项批准**：精确 revision、大小、SHA-256、许可证、删除方式，沿用 `OWNER_INPUTS_REQUIRED.md` 批准表格式。
 5. **冻结存档**：OpenVINO Model Zoo 等已弃用/维护模式资产，须冻结资产本地存档（版本号 + SHA-256 + 许可快照），防止上游下架。
 6. **措辞**：3D 模块统一称 **experiment-only** 实验隔离；不使用 research-only 措辞（与 MobileCLIP2 的 Research Purposes 许可措辞区分，避免混淆）。
@@ -80,3 +83,4 @@
 
 - 2026-11-14：初稿。状态：待业主批准；批准前不下载、不执行。
 - 2026-11-15：v2.1 双边共识定稿获业主终审通过（20:16），定稿见 `07-camera-v2.1-bilateral-consensus-final.md`；登记内容未改；执行仍 HOLD，N2B1P 门禁保持硬停。
+- 2026-11-16：业主定默认栈为 RTMW-l GPU 主后端 + MediaPipe CPU 显式降级（00:04）；§3 缺口定位由“升级被门控”改为“执行被门控”；登记证据内容未改；执行仍 HOLD。

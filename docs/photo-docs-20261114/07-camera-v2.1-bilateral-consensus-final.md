@@ -5,6 +5,7 @@
 - 评审过程：第一轮独立评审 → 第二轮交叉评审（ChatGPT 有条件接受）→ Gemini 第二轮采纳 → ChatGPT 确认轮（C5① 唯一实质分歧）→ 业主拍板 C5① 严格门槛（19:22）→ Gemini 第三轮逐项采纳 → ChatGPT 确认轮第二回签署。
 - 评审方：Gemini（Argon，高）/ ChatGPT（极高）。
 - 来源：各轮回复全文（`chatgpt/gemini-camera-*-reply-20261115.md`、`chatgpt-camera-confirmation-reply-20261115.md`、`chatgpt-camera-confirmation2-reply-20261115.md`）。C5② 权威定稿文本已写入 NPI 仓，不在此重复抄录（见第二节）。
+- 2026-11-16 修订注记（Muse 修订，待 dot 复核）：业主 2026-11-16 00:04 定默认栈为本定稿口径（RTMW-l GPU 主后端 + MediaPipe CPU 显式降级），01/03/04/06 已同步统一；本文件修订仅五处：① §5 安全传输措辞按实际实施范围划定；② §8 照片源真实本地路径脱敏；③ §8 新增 G1 报告定位说明；④ §7 附件状态更新为已生成；⑤ 决议记录第 3 项附件状态更新。八项定稿实质内容未改；执行仍 HOLD。
 
 ## 一、八项定稿
 
@@ -36,7 +37,7 @@
 
 ### 5）C4 同步安全与全局 GPU 租约
 
-- 安全传输硬约束：outbox 索引（Gemini 文本：outbox/published/sync_index.json（或 outbox/index.json））+ HTTPS GET + 复用现有证书 Pinning／设备配对鉴权，严禁退回明文 HTTP 或新增未鉴权端口。
+- 安全传输约束：outbox 索引（Gemini 文本：outbox/published/sync_index.json（或 outbox/index.json））+ HTTPS GET，严禁退回明文 HTTP 或新增未鉴权端口。证书 Pinning／设备配对鉴权的复用范围、配对流程、凭据生命周期与失败关闭行为，须按实际实施范围在执行前清单中核对确认（见 `08-pre-execution-checklist.md`），确认前不宣称为已验证的安全链路；“能连通”不等于安全链路通过。
 - 全局 GPU 租约覆盖 NPI、App LAN、Ollama 与头像项目全部四个工作负载（共享同一张 RTX 4070 SUPER 12GB，遵守双窗口 09:55 / 18:55 停止接收新作业、整卡峰值 ≤ 10 GiB 与 keep_alive: 0）。
 
 ### 6）C6 内参与方向契约（ChatGPT 无条件确认）
@@ -45,20 +46,21 @@
 
 ### 7）文档与主机栈（ChatGPT 无条件确认）
 
-- 六篇主文档不改名；Schema 与指标规范分别保持唯一权威来源；规范性附件（verification-metrics-v2.1.md 待生成，见第四节）。
+- 六篇主文档不改名；Schema 与指标规范分别保持唯一权威来源；规范性附件 `verification-metrics-v2.1.md`（与本定稿同目录，2026-11-16 已生成，见该文件）。
 - 主机栈：RTMW-l GPU 主后端、独立检测／ROI／逆变换、MediaPipe CPU 显式降级、CUDA 算子核对；坐标剥离方位标签；Qwen3-VL-2B 生成契约第三层；后端正则拦截；Outbox 落盘。手机端白天 HTTP Pull + 150ms 实时流。
 
 ### 8）C2 数据来源与配额
 
 - max_assets:20 究竟能否解释为“单次作业／单子集上限”，不得仅凭字段字面名称认定，必须在 HOLD 状态下结合现行代码与状态机契约完成静态核对并记录结论；任何配额或状态机变更须经业主单独批准。
 - 全套数据防线：Calib-20 与 Holdout-20 物理隔离、SHA-256 清单封存、同源不同裁剪／连拍近重复图跨集排除、App 仓 18 张合成缩略图严禁计入 20+20 真实样本集、D-Photo 真实照片入仓授权门禁。
-- 照片来源已解决：`F:\billfish构图\人像`（实测存在，递归 1238 文件）；20+20 切分待方案推进时执行。
+- G1 报告定位：`reports/G1_calibration_report.md` 载明 20 条目、19 个唯一资产、1 组精确重复，且明确不是最终验收证据；它不构成 Calib-20/Holdout-20 切分的授权，20+20 的切分、去重与授权须按执行前清单另行闭合（见 `08-pre-execution-checklist.md`）。
+- 照片来源已解决：业主指定的人像照片源目录（具体路径不入仓；实测存在，递归 1238 文件）；20+20 切分待方案推进时执行。
 
 ## 二、决议记录（业主终审 2026-11-15 20:16）
 
 1. 批准本定稿：**已批准**（业主终审通过，2026-11-15 20:16）。
 2. 执行授权：**仍未授权**。本共识为纯纸面定稿，HOLD 与 N2B1P 硬停维持；任何实现、模型运行、门禁解封均须业主另外批准。
-3. 附件生成：**仍待生成**。Gemini 已问是否按终版共识输出独立附件《verification-metrics-v2.1.md》定稿文本——终审通过后，Muse 再让 Gemini 生成（或由 Muse 按定稿文本起草），未作答。附件尚未生成，不在本仓。
+3. 附件生成：**已生成（2026-11-16）**。Muse 按定稿文本起草《verification-metrics-v2.1.md》（与本定稿同目录），内容仅转录已批准的 C5①/C5③ 门槛并引用 C5② 冻结文本，未新增数值；待 dot 复核。
 
 ## 三、门禁声明
 
